@@ -1,0 +1,722 @@
+[
+  {
+    "noise": "none",
+    "level": 0.0,
+    "seed": 0,
+    "optimal_probability": 0.999994388105634,
+    "feasible_probability": 0.9999999999976854,
+    "energy_error": 5.611900924407109e-06
+  },
+  {
+    "noise": "none",
+    "level": 0.0,
+    "seed": 1,
+    "optimal_probability": 0.999994388105634,
+    "feasible_probability": 0.9999999999976854,
+    "energy_error": 5.611900924407109e-06
+  },
+  {
+    "noise": "none",
+    "level": 0.0,
+    "seed": 2,
+    "optimal_probability": 0.999994388105634,
+    "feasible_probability": 0.9999999999976854,
+    "energy_error": 5.611900924407109e-06
+  },
+  {
+    "noise": "gaussian",
+    "level": 0.01,
+    "seed": 0,
+    "optimal_probability": 0.9999944498501309,
+    "feasible_probability": 0.9999999999976958,
+    "energy_error": 5.550156379818816e-06
+  },
+  {
+    "noise": "gaussian",
+    "level": 0.01,
+    "seed": 1,
+    "optimal_probability": 0.9999943122629423,
+    "feasible_probability": 0.9999999999976626,
+    "energy_error": 5.6877436995783626e-06
+  },
+  {
+    "noise": "gaussian",
+    "level": 0.01,
+    "seed": 2,
+    "optimal_probability": 0.9999943217858759,
+    "feasible_probability": 0.9999999999976765,
+    "energy_error": 5.6782207114025596e-06
+  },
+  {
+    "noise": "gaussian",
+    "level": 0.05,
+    "seed": 0,
+    "optimal_probability": 0.9999946853532212,
+    "feasible_probability": 0.9999999999977364,
+    "energy_error": 5.3146531078240855e-06
+  },
+  {
+    "noise": "gaussian",
+    "level": 0.05,
+    "seed": 1,
+    "optimal_probability": 0.9999939912768322,
+    "feasible_probability": 0.9999999999975675,
+    "energy_error": 6.008730161433107e-06
+  },
+  {
+    "noise": "gaussian",
+    "level": 0.05,
+    "seed": 2,
+    "optimal_probability": 0.9999940424506091,
+    "feasible_probability": 0.9999999999976376,
+    "energy_error": 5.957556103997064e-06
+  },
+  {
+    "noise": "gaussian",
+    "level": 0.1,
+    "seed": 0,
+    "optimal_probability": 0.9999949552370111,
+    "feasible_probability": 0.9999999999977827,
+    "energy_error": 5.0447691077870616e-06
+  },
+  {
+    "noise": "gaussian",
+    "level": 0.1,
+    "seed": 1,
+    "optimal_probability": 0.9999935468162472,
+    "feasible_probability": 0.9999999999974399,
+    "energy_error": 6.453191225830324e-06
+  },
+  {
+    "noise": "gaussian",
+    "level": 0.1,
+    "seed": 2,
+    "optimal_probability": 0.9999936596720373,
+    "feasible_probability": 0.9999999999975828,
+    "energy_error": 6.3403348482538036e-06
+  },
+  {
+    "noise": "uniform",
+    "level": 0.01,
+    "seed": 0,
+    "optimal_probability": 0.9999944279571021,
+    "feasible_probability": 0.9999999999976878,
+    "energy_error": 5.572049438740123e-06
+  },
+  {
+    "noise": "uniform",
+    "level": 0.01,
+    "seed": 1,
+    "optimal_probability": 0.999994368065255,
+    "feasible_probability": 0.9999999999976797,
+    "energy_error": 5.631941321304623e-06
+  },
+  {
+    "noise": "uniform",
+    "level": 0.01,
+    "seed": 2,
+    "optimal_probability": 0.9999943679702684,
+    "feasible_probability": 0.999999999997673,
+    "energy_error": 5.632036313762967e-06
+  },
+  {
+    "noise": "uniform",
+    "level": 0.05,
+    "seed": 0,
+    "optimal_probability": 0.99999458378377,
+    "feasible_probability": 0.9999999999976978,
+    "energy_error": 5.416222700116435e-06
+  },
+  {
+    "noise": "uniform",
+    "level": 0.05,
+    "seed": 1,
+    "optimal_probability": 0.9999942865585828,
+    "feasible_probability": 0.9999999999976565,
+    "energy_error": 5.713448066657634e-06
+  },
+  {
+    "noise": "uniform",
+    "level": 0.05,
+    "seed": 2,
+    "optimal_probability": 0.9999942862981849,
+    "feasible_probability": 0.9999999999976223,
+    "energy_error": 5.713708494337055e-06
+  },
+  {
+    "noise": "uniform",
+    "level": 0.1,
+    "seed": 0,
+    "optimal_probability": 0.9999947707704543,
+    "feasible_probability": 0.9999999999977094,
+    "energy_error": 5.229235931825116e-06
+  },
+  {
+    "noise": "uniform",
+    "level": 0.1,
+    "seed": 1,
+    "optimal_probability": 0.9999941815835393,
+    "feasible_probability": 0.9999999999976257,
+    "energy_error": 5.818423209014156e-06
+  },
+  {
+    "noise": "uniform",
+    "level": 0.1,
+    "seed": 2,
+    "optimal_probability": 0.999994181605901,
+    "feasible_probability": 0.9999999999975556,
+    "energy_error": 5.818400906854038e-06
+  },
+  {
+    "noise": "operator",
+    "level": 0.01,
+    "seed": 0,
+    "optimal_probability": 0.9999941519800948,
+    "feasible_probability": 0.9999999999976288,
+    "energy_error": 5.848026660260075e-06
+  },
+  {
+    "noise": "operator",
+    "level": 0.01,
+    "seed": 1,
+    "optimal_probability": 0.9999946556703123,
+    "feasible_probability": 0.999999999997772,
+    "energy_error": 5.344335964885261e-06
+  },
+  {
+    "noise": "operator",
+    "level": 0.01,
+    "seed": 2,
+    "optimal_probability": 0.9999946188811619,
+    "feasible_probability": 0.9999999999977371,
+    "energy_error": 5.381125241843421e-06
+  },
+  {
+    "noise": "operator",
+    "level": 0.05,
+    "seed": 0,
+    "optimal_probability": 0.9999930276439498,
+    "feasible_probability": 0.9999999999973659,
+    "energy_error": 6.9723637201590805e-06
+  },
+  {
+    "noise": "operator",
+    "level": 0.05,
+    "seed": 1,
+    "optimal_probability": 0.9999955416384073,
+    "feasible_probability": 0.9999999999980719,
+    "energy_error": 4.4583669103204215e-06
+  },
+  {
+    "noise": "operator",
+    "level": 0.05,
+    "seed": 2,
+    "optimal_probability": 0.9999953880532009,
+    "feasible_probability": 0.9999999999979086,
+    "energy_error": 4.611952685973364e-06
+  },
+  {
+    "noise": "operator",
+    "level": 0.1,
+    "seed": 0,
+    "optimal_probability": 0.9999911112700679,
+    "feasible_probability": 0.9999999999969422,
+    "energy_error": 8.888739092327569e-06
+  },
+  {
+    "noise": "operator",
+    "level": 0.1,
+    "seed": 1,
+    "optimal_probability": 0.9999963352873675,
+    "feasible_probability": 0.9999999999983604,
+    "energy_error": 3.664717048046384e-06
+  },
+  {
+    "noise": "operator",
+    "level": 0.1,
+    "seed": 2,
+    "optimal_probability": 0.9999960703163498,
+    "feasible_probability": 0.9999999999980601,
+    "energy_error": 3.929689066595188e-06
+  },
+  {
+    "noise": "none",
+    "level": 0.0,
+    "seed": 0,
+    "optimal_probability": 0.9999965927718042,
+    "feasible_probability": 0.999999398723534,
+    "energy_error": 3.4072312828925533e-06
+  },
+  {
+    "noise": "none",
+    "level": 0.0,
+    "seed": 1,
+    "optimal_probability": 0.9999965927718042,
+    "feasible_probability": 0.999999398723534,
+    "energy_error": 3.4072312828925533e-06
+  },
+  {
+    "noise": "none",
+    "level": 0.0,
+    "seed": 2,
+    "optimal_probability": 0.9999965927718042,
+    "feasible_probability": 0.999999398723534,
+    "energy_error": 3.4072312828925533e-06
+  },
+  {
+    "noise": "gaussian",
+    "level": 0.01,
+    "seed": 0,
+    "optimal_probability": 0.9999965967867388,
+    "feasible_probability": 0.9999994025433085,
+    "energy_error": 3.4032163438446617e-06
+  },
+  {
+    "noise": "gaussian",
+    "level": 0.01,
+    "seed": 1,
+    "optimal_probability": 0.9999966028527376,
+    "feasible_probability": 0.9999993994890549,
+    "energy_error": 3.3971503241581047e-06
+  },
+  {
+    "noise": "gaussian",
+    "level": 0.01,
+    "seed": 2,
+    "optimal_probability": 0.9999965737396577,
+    "feasible_probability": 0.999999400310262,
+    "energy_error": 3.42626346094832e-06
+  },
+  {
+    "noise": "gaussian",
+    "level": 0.05,
+    "seed": 0,
+    "optimal_probability": 0.9999966163245646,
+    "feasible_probability": 0.9999994184918813,
+    "energy_error": 3.383678503610099e-06
+  },
+  {
+    "noise": "gaussian",
+    "level": 0.05,
+    "seed": 1,
+    "optimal_probability": 0.9999966406754277,
+    "feasible_probability": 0.9999994025821545,
+    "energy_error": 3.3593275419185886e-06
+  },
+  {
+    "noise": "gaussian",
+    "level": 0.05,
+    "seed": 2,
+    "optimal_probability": 0.9999964948820037,
+    "feasible_probability": 0.9999994068153183,
+    "energy_error": 3.50512125057989e-06
+  },
+  {
+    "noise": "gaussian",
+    "level": 0.1,
+    "seed": 0,
+    "optimal_probability": 0.9999966484244835,
+    "feasible_probability": 0.9999994397968626,
+    "energy_error": 3.351578557797552e-06
+  },
+  {
+    "noise": "gaussian",
+    "level": 0.1,
+    "seed": 1,
+    "optimal_probability": 0.9999966823657538,
+    "feasible_probability": 0.9999994065122952,
+    "energy_error": 3.3176371085907874e-06
+  },
+  {
+    "noise": "gaussian",
+    "level": 0.1,
+    "seed": 2,
+    "optimal_probability": 0.9999963897539099,
+    "feasible_probability": 0.9999994152877343,
+    "energy_error": 3.61024952555411e-06
+  },
+  {
+    "noise": "uniform",
+    "level": 0.01,
+    "seed": 0,
+    "optimal_probability": 0.9999966041067264,
+    "feasible_probability": 0.999999398512086,
+    "energy_error": 3.3958963445712698e-06
+  },
+  {
+    "noise": "uniform",
+    "level": 0.01,
+    "seed": 1,
+    "optimal_probability": 0.9999965837994371,
+    "feasible_probability": 0.9999993980751234,
+    "energy_error": 3.416203661732453e-06
+  },
+  {
+    "noise": "uniform",
+    "level": 0.01,
+    "seed": 2,
+    "optimal_probability": 0.9999965933551525,
+    "feasible_probability": 0.9999993977188271,
+    "energy_error": 3.406647943737795e-06
+  },
+  {
+    "noise": "uniform",
+    "level": 0.05,
+    "seed": 0,
+    "optimal_probability": 0.9999966482763992,
+    "feasible_probability": 0.9999993977487246,
+    "energy_error": 3.3517266153637593e-06
+  },
+  {
+    "noise": "uniform",
+    "level": 0.05,
+    "seed": 1,
+    "optimal_probability": 0.9999965475947217,
+    "feasible_probability": 0.9999993954234672,
+    "energy_error": 3.4524084329135007e-06
+  },
+  {
+    "noise": "uniform",
+    "level": 0.05,
+    "seed": 2,
+    "optimal_probability": 0.9999965952670546,
+    "feasible_probability": 0.9999993936773532,
+    "energy_error": 3.404736081513704e-06
+  },
+  {
+    "noise": "uniform",
+    "level": 0.1,
+    "seed": 0,
+    "optimal_probability": 0.9999967009237015,
+    "feasible_probability": 0.9999993969789944,
+    "energy_error": 3.2990792457887608e-06
+  },
+  {
+    "noise": "uniform",
+    "level": 0.1,
+    "seed": 1,
+    "optimal_probability": 0.9999965016258063,
+    "feasible_probability": 0.9999993919767451,
+    "energy_error": 3.498377419752785e-06
+  },
+  {
+    "noise": "uniform",
+    "level": 0.1,
+    "seed": 2,
+    "optimal_probability": 0.9999965967161268,
+    "feasible_probability": 0.9999993885740251,
+    "energy_error": 3.4032870637190626e-06
+  },
+  {
+    "noise": "operator",
+    "level": 0.01,
+    "seed": 0,
+    "optimal_probability": 0.999996580962484,
+    "feasible_probability": 0.9999993873576976,
+    "energy_error": 3.419040611074564e-06
+  },
+  {
+    "noise": "operator",
+    "level": 0.01,
+    "seed": 1,
+    "optimal_probability": 0.9999965308440155,
+    "feasible_probability": 0.9999993911510807,
+    "energy_error": 3.469159175484293e-06
+  },
+  {
+    "noise": "operator",
+    "level": 0.01,
+    "seed": 2,
+    "optimal_probability": 0.9999966771646995,
+    "feasible_probability": 0.9999993992769566,
+    "energy_error": 3.3228382707584103e-06
+  },
+  {
+    "noise": "operator",
+    "level": 0.05,
+    "seed": 0,
+    "optimal_probability": 0.9999965927070547,
+    "feasible_probability": 0.99999935410269,
+    "energy_error": 3.4072960204412084e-06
+  },
+  {
+    "noise": "operator",
+    "level": 0.05,
+    "seed": 1,
+    "optimal_probability": 0.9999962430237536,
+    "feasible_probability": 0.9999993590159134,
+    "energy_error": 3.7569799178349683e-06
+  },
+  {
+    "noise": "operator",
+    "level": 0.05,
+    "seed": 2,
+    "optimal_probability": 0.9999969805251363,
+    "feasible_probability": 0.9999994028784704,
+    "energy_error": 3.019477421872807e-06
+  },
+  {
+    "noise": "operator",
+    "level": 0.1,
+    "seed": 0,
+    "optimal_probability": 0.9999967247018258,
+    "feasible_probability": 0.9999993409951046,
+    "energy_error": 3.2753011143249466e-06
+  },
+  {
+    "noise": "operator",
+    "level": 0.1,
+    "seed": 1,
+    "optimal_probability": 0.9999957813782965,
+    "feasible_probability": 0.9999993144841466,
+    "energy_error": 4.21862613997348e-06
+  },
+  {
+    "noise": "operator",
+    "level": 0.1,
+    "seed": 2,
+    "optimal_probability": 0.9999972971842268,
+    "feasible_probability": 0.9999994106321157,
+    "energy_error": 2.70281791348026e-06
+  },
+  {
+    "noise": "none",
+    "level": 0.0,
+    "seed": 0,
+    "optimal_probability": 0.9999778681644736,
+    "feasible_probability": 0.9999977104778429,
+    "energy_error": 2.2131979926953704e-05
+  },
+  {
+    "noise": "none",
+    "level": 0.0,
+    "seed": 1,
+    "optimal_probability": 0.9999778681644736,
+    "feasible_probability": 0.9999977104778429,
+    "energy_error": 2.2131979926953704e-05
+  },
+  {
+    "noise": "none",
+    "level": 0.0,
+    "seed": 2,
+    "optimal_probability": 0.9999778681644736,
+    "feasible_probability": 0.9999977104778429,
+    "energy_error": 2.2131979926953704e-05
+  },
+  {
+    "noise": "gaussian",
+    "level": 0.01,
+    "seed": 0,
+    "optimal_probability": 0.9999776666640305,
+    "feasible_probability": 0.9999976731199569,
+    "energy_error": 2.233348150593173e-05
+  },
+  {
+    "noise": "gaussian",
+    "level": 0.01,
+    "seed": 1,
+    "optimal_probability": 0.9999777805408003,
+    "feasible_probability": 0.9999977148994237,
+    "energy_error": 2.2219604003836935e-05
+  },
+  {
+    "noise": "gaussian",
+    "level": 0.01,
+    "seed": 2,
+    "optimal_probability": 0.9999777619549545,
+    "feasible_probability": 0.9999977033424827,
+    "energy_error": 2.2238189891332638e-05
+  },
+  {
+    "noise": "gaussian",
+    "level": 0.05,
+    "seed": 0,
+    "optimal_probability": 0.9999768335161452,
+    "feasible_probability": 0.9999975171464306,
+    "energy_error": 2.3166634068871872e-05
+  },
+  {
+    "noise": "gaussian",
+    "level": 0.05,
+    "seed": 1,
+    "optimal_probability": 0.99997744949083,
+    "feasible_probability": 0.999997736591604,
+    "energy_error": 2.255065540435197e-05
+  },
+  {
+    "noise": "gaussian",
+    "level": 0.05,
+    "seed": 2,
+    "optimal_probability": 0.9999773132901267,
+    "feasible_probability": 0.9999976734237888,
+    "energy_error": 2.268685660666847e-05
+  },
+  {
+    "noise": "gaussian",
+    "level": 0.1,
+    "seed": 0,
+    "optimal_probability": 0.9999757279721982,
+    "feasible_probability": 0.999997306504619,
+    "energy_error": 2.4272184202089875e-05
+  },
+  {
+    "noise": "gaussian",
+    "level": 0.1,
+    "seed": 1,
+    "optimal_probability": 0.9999770840417835,
+    "feasible_probability": 0.9999977728160615,
+    "energy_error": 2.2916105784531737e-05
+  },
+  {
+    "noise": "gaussian",
+    "level": 0.1,
+    "seed": 2,
+    "optimal_probability": 0.9999766961386047,
+    "feasible_probability": 0.9999976328937406,
+    "energy_error": 2.330401074335242e-05
+  },
+  {
+    "noise": "uniform",
+    "level": 0.01,
+    "seed": 0,
+    "optimal_probability": 0.9999778473288408,
+    "feasible_probability": 0.9999976846572777,
+    "energy_error": 2.215281560236093e-05
+  },
+  {
+    "noise": "uniform",
+    "level": 0.01,
+    "seed": 1,
+    "optimal_probability": 0.9999778211719368,
+    "feasible_probability": 0.99999770543854,
+    "energy_error": 2.217897286627135e-05
+  },
+  {
+    "noise": "uniform",
+    "level": 0.01,
+    "seed": 2,
+    "optimal_probability": 0.9999778774225236,
+    "feasible_probability": 0.9999977117267378,
+    "energy_error": 2.2122721938799828e-05
+  },
+  {
+    "noise": "uniform",
+    "level": 0.05,
+    "seed": 0,
+    "optimal_probability": 0.9999777600809368,
+    "feasible_probability": 0.9999975783342308,
+    "energy_error": 2.224006369822007e-05
+  },
+  {
+    "noise": "uniform",
+    "level": 0.05,
+    "seed": 1,
+    "optimal_probability": 0.9999776376531218,
+    "feasible_probability": 0.9999976860775416,
+    "energy_error": 2.2362493279359796e-05
+  },
+  {
+    "noise": "uniform",
+    "level": 0.05,
+    "seed": 2,
+    "optimal_probability": 0.9999779093841682,
+    "feasible_probability": 0.9999977166363435,
+    "energy_error": 2.2090760570137036e-05
+  },
+  {
+    "noise": "uniform",
+    "level": 0.1,
+    "seed": 0,
+    "optimal_probability": 0.9999776419455738,
+    "feasible_probability": 0.999997438315811,
+    "energy_error": 2.235819933282812e-05
+  },
+  {
+    "noise": "uniform",
+    "level": 0.1,
+    "seed": 1,
+    "optimal_probability": 0.9999774185295899,
+    "feasible_probability": 0.9999976637082139,
+    "energy_error": 2.258161879797882e-05
+  },
+  {
+    "noise": "uniform",
+    "level": 0.1,
+    "seed": 2,
+    "optimal_probability": 0.9999779378804432,
+    "feasible_probability": 0.9999977225809967,
+    "energy_error": 2.2062264708466728e-05
+  },
+  {
+    "noise": "operator",
+    "level": 0.01,
+    "seed": 0,
+    "optimal_probability": 0.9999791924303467,
+    "feasible_probability": 0.9999979385702653,
+    "energy_error": 2.080770636236906e-05
+  },
+  {
+    "noise": "operator",
+    "level": 0.01,
+    "seed": 1,
+    "optimal_probability": 0.9999784960628371,
+    "feasible_probability": 0.9999976992465472,
+    "energy_error": 2.150407843437563e-05
+  },
+  {
+    "noise": "operator",
+    "level": 0.01,
+    "seed": 2,
+    "optimal_probability": 0.9999785078899623,
+    "feasible_probability": 0.9999977556457109,
+    "energy_error": 2.1492251722321498e-05
+  },
+  {
+    "noise": "operator",
+    "level": 0.05,
+    "seed": 0,
+    "optimal_probability": 0.9999835335285316,
+    "feasible_probability": 0.9999986413066471,
+    "energy_error": 1.6466582183127798e-05
+  },
+  {
+    "noise": "operator",
+    "level": 0.05,
+    "seed": 1,
+    "optimal_probability": 0.9999816280613154,
+    "feasible_probability": 0.9999978098624771,
+    "energy_error": 1.837206104848832e-05
+  },
+  {
+    "noise": "operator",
+    "level": 0.05,
+    "seed": 2,
+    "optimal_probability": 0.9999802734305059,
+    "feasible_probability": 0.9999978805686125,
+    "energy_error": 1.9726703874844986e-05
+  },
+  {
+    "noise": "operator",
+    "level": 0.1,
+    "seed": 0,
+    "optimal_probability": 0.9999873279676872,
+    "feasible_probability": 0.9999991905432624,
+    "energy_error": 1.2672119231282863e-05
+  },
+  {
+    "noise": "operator",
+    "level": 0.1,
+    "seed": 1,
+    "optimal_probability": 0.9999855456180606,
+    "feasible_probability": 0.9999981290289766,
+    "energy_error": 1.4454477747172234e-05
+  },
+  {
+    "noise": "operator",
+    "level": 0.1,
+    "seed": 2,
+    "optimal_probability": 0.9999810736845,
+    "feasible_probability": 0.9999979204131482,
+    "energy_error": 1.8926448104750193e-05
+  }
+]

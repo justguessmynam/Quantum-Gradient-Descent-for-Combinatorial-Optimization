@@ -1,0 +1,91 @@
+{
+  "source": "paper/main.tex experiment configuration",
+  "hamiltonian": "historical_mis_hamiltonian",
+  "n": 10,
+  "edge_count": 26,
+  "gamma": 0.02,
+  "iterations": 200,
+  "ground_energy": -12.0,
+  "ground_state_count": 2,
+  "ground_state_bitstrings": [
+    "1000100101",
+    "1001100100"
+  ],
+  "graph_alpha": 4,
+  "graph_max_independent_sets": [
+    [
+      0,
+      4,
+      7,
+      9
+    ],
+    [
+      0,
+      3,
+      4,
+      7
+    ]
+  ],
+  "top_probabilities": [
+    {
+      "bitstring": "1001100100",
+      "probability": 0.49994348561192375,
+      "energy": -12.0
+    },
+    {
+      "bitstring": "1000100101",
+      "probability": 0.49994348561192375,
+      "energy": -12.0
+    },
+    {
+      "bitstring": "1001100101",
+      "probability": 8.694239387608849e-06,
+      "energy": -11.0
+    },
+    {
+      "bitstring": "1001000100",
+      "probability": 8.694239387608849e-06,
+      "energy": -11.0
+    },
+    {
+      "bitstring": "0001100100",
+      "probability": 8.694239387608849e-06,
+      "energy": -11.0
+    },
+    {
+      "bitstring": "1001100000",
+      "probability": 8.694239387608849e-06,
+      "energy": -11.0
+    },
+    {
+      "bitstring": "1000001001",
+      "probability": 8.694239387608849e-06,
+      "energy": -11.0
+    },
+    {
+      "bitstring": "0001000110",
+      "probability": 8.694239387608849e-06,
+      "energy": -11.0
+    },
+    {
+      "bitstring": "1000100100",
+      "probability": 8.694239387608849e-06,
+      "energy": -11.0
+    },
+    {
+      "bitstring": "1000000101",
+      "probability": 8.694239387608849e-06,
+      "energy": -11.0
+    },
+    {
+      "bitstring": "0000100101",
+      "probability": 8.694239387608849e-06,
+      "energy": -11.0
+    },
+    {
+      "bitstring": "1000100001",
+      "probability": 8.694239387608849e-06,
+      "energy": -11.0
+    }
+  ]
+}

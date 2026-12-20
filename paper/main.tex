@@ -1,0 +1,240 @@
+\documentclass[10pt,twocolumn,letterpaper]{article}
+\usepackage{cvpr}
+\input{preamble}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\usepackage{amsmath,amssymb,booktabs,graphicx}
+\definecolor{cvprblue}{rgb}{0.21,0.49,0.74}
+\usepackage[pagebackref,breaklinks,colorlinks,allcolors=cvprblue]{hyperref}
+\def\paperID{0000}\def\confName{CVPR}\def\confYear{2026}
+\title{Quantum Gradient Descent for Combinatorial Optimization}
+\author{Yang Ping\\Student ID: 2026141423}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study quantum gradient descent (QGD) for the maximum independent set (MIS) problem. The study separates a clean Ising encoding from a direct implementation of our QGD experiment. We verify bitstring decoding, diagonal energies, exact ground spaces, and a ten-vertex sparse graph whose twelve maximum independent sets match the reported solutions. We then compare MindQuantum implementations of QAOA, parameter-fixing QAOA with COBYLA, and parameter-fixing QAOA with Adam. Across 108 baseline runs on random graphs with 6--12 vertices, the results expose both the small-instance success regime and the degradation that appears with scale. We additionally quantify Gaussian, uniform, and operator perturbations and provide exact validation scripts for maximum flow and 0--1 knapsack extensions. The resulting code and raw artifacts are designed to make every numerical statement traceable to a saved experiment.
+\end{abstract}
+
+\section{Introduction}
+Combinatorial optimization problems require discrete decisions while their search spaces grow exponentially. Maximum independent set (MIS) is a canonical NP-hard example~\cite{karp1972}: given a graph $G=(V,E)$, find the largest vertex subset containing no edge. Quantum approximate optimization algorithms (QAOA) formulate such problems as parameterized quantum circuits~\cite{farhi2014qaoa}, while quantum gradient descent (QGD) iteratively amplifies low-energy components of a state~\cite{yi2024qgd}. The mapping of discrete objectives to Ising Hamiltonians follows the standard construction for NP problems~\cite{lucas2014ising}. Our goal is a careful course-project evaluation rather than a claim of universal quantum advantage.
+
+Our contributions are: (1) an explicit, tested MIS encoding with exhaustive small-instance verification; (2) the QGD implementation used in our experiments; (3) a comparison using the MindQuantum and PyTorch stack; and (4) saved multi-scale, perturbation, and extension results with limitations stated explicitly.
+
+\section{Problem and Encoding}
+For a bit string $x\in\{0,1\}^{n}$, vertex $i$ is selected when $x_i=1$. We use the objective
+\begin{equation}
+C(x)=-\sum_i x_i+2\sum_{(u,v)\in E}x_ux_v .
+\end{equation}
+The first term rewards selected vertices and the second penalizes adjacent selections. With $x_i=(1-Z_i)/2$, the corresponding diagonal Hamiltonian is constructed explicitly in code~\cite{lucas2014ising}. We enumerate all $2^n$ states and verify that its diagonal equals $C(x)$, that infeasible states have energy strictly above the ground energy, and that the ground eigenspace equals the set of maximum independent sets.
+
+\section{Algorithms and Implementation}
+\subsection{Quantum Gradient Descent}
+QGD seeks the ground space of the MIS Hamiltonian by iteratively applying a gradient operator to the work register. For the energy objective $f(\ket{\psi})=\bra{\psi}H_{MIS}\ket{\psi}$, the descent operator used in the experiment is
+\begin{equation}
+G=-2H_{MIS},\qquad D=I-2\gamma H_{MIS},
+\end{equation}
+so that the ideal state update is
+\begin{equation}
+\ket{\psi_{t+1}}=\ket{\psi_t}+\gamma G\ket{\psi_t}=D\ket{\psi_t}.
+\end{equation}
+The initial work state is $\ket{+}^{\otimes n}$. Because $D$ is generally non-unitary, the implementation realizes the update through an auxiliary register, controlled operations, measurement, and post-measurement normalization.
+
+Let the auxiliary register contain $M$ computational states and let $d_i$ be the decomposition coefficients. Its initialized state is
+\begin{equation}
+\ket{S}=\frac{1}{\sqrt{C}}\sum_{i=0}^{M-1}d_i\ket{i}.
+\end{equation}
+For the current work state $\ket{X^{(t)}}$, the controlled operation is
+\begin{equation}
+C_i=\ket{i}\bra{i}\otimes D_i+\sum_{j\ne i}\ket{j}\bra{j}\otimes I,
+\end{equation}
+which produces
+\begin{equation}
+\ket{\Psi_2}=\frac{1}{\sqrt{C}}\sum_{i=0}^{M-1}d_i\ket{i}D_i\ket{X^{(t)}}.
+\end{equation}
+After a Hadamard transform on the auxiliary register, measuring the all-zero auxiliary outcome selects the desired linear combination. The work register is then normalized as
+\begin{equation}
+\ket{X^{(t+1)}}=\frac{\sum_i d_iD_i\ket{X^{(t)}}}{\left\|\sum_i d_iD_i\ket{X^{(t)}}\right\|}.
+\end{equation}
+In the numerical MIS experiment, this update is evaluated directly with the state vector while preserving the same operator, learning rate, energy trace, and normalization convention. The dense-graph validation uses $\gamma=0.1$; the sparse-graph experiment uses $\gamma=0.02$.
+
+\subsection{QGD procedure for MIS}
+Given an adjacency matrix $W$, the implementation constructs $Z_i=I^{\otimes i-1}\otimes Z\otimes I^{\otimes(n-i)}$ and initializes
+$H\leftarrow0$ and $\ket{\psi^{(0)}}=\ket{+}^{\otimes n}$. For every edge $(i,j)$ with $W_{ij}=1$, it adds the constraint term $(Z_iZ_j-Z_i-Z_j)/2$; it then adds the vertex term $Z_i/2$ for every vertex. At iteration $t$, it forms $D=I-2\gamma H$, updates and normalizes the state, and records $E_t=\bra{\psi^{(t)}}H\ket{\psi^{(t)}}$. The final state is measured to obtain the bitstring probabilities and the set of minimum-energy solutions.
+
+\subsection{QAOA and parameter-fixing baselines}
+QAOA prepares the parameterized state
+\begin{equation}
+\begin{aligned}
+\ket{\psi(\boldsymbol{\gamma},\boldsymbol{\beta})}={}&U(H_M,\beta_p)U(H_C,\gamma_p)\cdots\\
+&\cdots U(H_M,\beta_1)U(H_C,\gamma_1)\ket{+}^{\otimes n}.
+\end{aligned}
+\end{equation}
+where $H_C$ is the cost Hamiltonian and $H_M$ is the mixer. The classical optimizer minimizes
+\begin{equation}
+\min_{\boldsymbol{\gamma},\boldsymbol{\beta}}\bra{\psi(\boldsymbol{\gamma},\boldsymbol{\beta})}H_C\ket{\psi(\boldsymbol{\gamma},\boldsymbol{\beta})},
+\end{equation}
+starting from the all-one parameter vector. The MindQuantum implementation uses Hadamard initialization, CNOT--RZ--CNOT cost blocks, and RX mixer rotations. COBYLA optimizes all $2p$ parameters jointly.
+
+PFS determines the $2p$ parameters layer by layer. For the first layer, it samples $C$ candidates $(\gamma_1,\beta_1)_i$, optimizes each candidate, and retains the one with the smallest expectation. For layer $k$, the previously selected layers remain fixed while $C$ candidates for $(\gamma_k,\beta_k)$ are optimized. The lowest-energy candidate is retained before proceeding to layer $k+1$. This MIS use of QAOA and layer-wise parameter fixing is consistent with a recent MIS study~\cite{duan2023misqaoa}; we evaluate both QAOA+PFS(COBYLA) and QAOA+PFS(Adam) using this same layer-wise rule. BENQO provides another variational quantum optimization design for discrete objectives~\cite{baerligea2024benqo}.
+
+\section{Experimental Protocol}
+Experiments run on Windows with Python 3.11. The environment uses NumPy 1.26.4, SciPy 1.17.1, MindQuantum 0.13.0, PyTorch 2.16.0, NetworkX 3.6.1, and pytest 9.2.0. Random MIS statistics use $n\in\{6,8,10,12\}$, edge probabilities $p\in\{0.2,0.5,0.8\}$, and three seeds per setting. The paper's $G(10,0.6)$ matrix is retained only as a validation example and is excluded from the performance analysis.
+
+\section{Results}
+\subsection{Algorithm Validation on the Dense Graph $G(10,0.6)$}
+We first validate the QGD algorithm on the ten-vertex graph used in this study. Its adjacency matrix is
+\begin{equation}
+W=\begin{bmatrix}
+0&0&1&1&1&1&1&0&0&0\\
+0&0&1&1&0&1&1&0&1&0\\
+1&1&0&1&0&1&1&0&1&0\\
+1&1&1&0&1&0&1&0&1&1\\
+1&0&0&1&0&0&0&0&1&1\\
+1&1&1&0&0&0&1&1&1&1\\
+1&1&1&1&0&1&0&1&1&0\\
+0&0&0&0&0&1&1&0&0&1\\
+0&1&1&1&1&1&1&0&0&1\\
+0&0&0&1&1&1&0&1&1&0
+\end{bmatrix}.
+\end{equation}
+Exhaustive search gives the theoretical maximum independent set $\{0,1,7\}$ with cardinality three. QGD identifies five maximum independent sets, $\{2,4,7\}$, $\{1,4,7\}$, $\{0,7,8\}$, $\{0,1,9\}$, and $\{0,1,7\}$; every set passes the independent-set check. With $\gamma=0.1$, the first iteration satisfying $\mathrm{AR}\geq0.99$ is iteration 95. At this point the energy is $-11.880306$ and $\mathrm{AR}=0.990026$, which we take as the convergence point. Exhaustive enumeration evaluates all $2^{10}=1024$ bitstrings to identify the five maximum independent sets, whereas QGD reaches the stated convergence criterion after 95 iterations. At this convergence point, the five ground-state bitstrings $0010100100$, $0100100100$, $1000000110$, $1100000001$, and $1100000100$ each have probability approximately $0.17737$. The probability bars and the complete 500-iteration convergence curve, with iteration 95 marked, are shown in Fig.~\ref{fig:densevalidation}.
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/dense_validation_AR099.png}
+\caption{QGD validation at the first convergence point $\mathrm{AR}\geq0.99$: five output bitstrings and the complete 500-iteration energy curve; the vertical marker indicates iteration 95.}
+\label{fig:densevalidation}
+\end{figure}
+
+\subsection{Algorithm Performance Comparison}
+The comparison follows the experimental setup. QAOA prepares
+\begin{equation}
+\begin{aligned}
+|\psi(\boldsymbol{\gamma},\boldsymbol{\beta})\rangle={}&U(H_M,\beta_p)U(H_C,\gamma_p)\cdots\\
+&\cdots U(H_M,\beta_1)U(H_C,\gamma_1)|+\rangle^{\otimes n}.
+\end{aligned}
+\end{equation}
+where $H_C$ is the problem Hamiltonian and $H_M$ is the mixer. The classical optimizer minimizes $\langle\psi|H_C|\psi\rangle$ from the all-one initial parameter vector. PFS fixes optimized parameters layer by layer: it samples $C$ candidates for a new $(\gamma_k,\beta_k)$ pair, optimizes each candidate while keeping earlier layers fixed, and retains the candidate with the lowest expectation. We compare QAOA, QAOA+PFS(COBYLA), and QAOA+PFS(Adam), exactly as in the method description.
+
+\subsection{Experimental Results and Analysis on $G(10,0.1)$}
+The sparse test graph used here has ten vertices and nine edges; its network layout is shown in Fig.~\ref{fig:g1001graph}. Quantum-informed reduction methods such as qReduMIS provide a complementary classical preprocessing perspective for MIS~\cite{schuetz2025qredumis}. QGD identifies all twelve maximum independent sets of cardinality five. For each QAOA method and every depth $p=1,\ldots,11$, we retain the twelve most frequent output bitstrings and verify each candidate against the independent-set and cardinality conditions. The resulting valid-solution counts are plotted in Fig.~\ref{fig:validcounts}; QGD supplies the horizontal reference value of twelve valid solutions.
+\begin{figure}[t]
+\centering\includegraphics[width=.9\linewidth]{figures/G10_01_graph.png}
+\caption{Network layout of the sparse ten-vertex test graph $G(10,0.1)$.}
+\label{fig:g1001graph}
+\end{figure}
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{figures/G10_01_valid_counts_by_depth.png}
+\caption{Number of valid maximum independent sets among the Top-12 outputs at each depth $p$. QGD returns twelve verified solutions; the three QAOA variants are evaluated for $p=1,\ldots,11$.}
+\label{fig:validcounts}
+\end{figure}
+
+The layer-wise analysis tracks the two frequently observed solutions $\{3,5,6,7,8\}$ and $\{1,2,3,4,6\}$ for $p=1,\ldots,11$. We evaluate QAOA(COBYLA) with $p=9$, QAOA+PFS(COBYLA) with $p=8,C=10$, and QAOA+PFS(Adam) with $p=9,C=10$. The complete layer-wise record is in \path{results/raw/tex\_rerun/G10\_01\_layer\_valid\_counts.json}. The direct final objective values under the specified settings are $-3.4605$, $-3.2077$, and $-4.0489$.
+
+\subsection{Exact verification}
+The recovered sparse ten-vertex graph has nine edges and twelve maximum independent sets. Under the standard objective $C(x)$, its ground energy is $-5$. The legacy notebook Hamiltonian used for the QGD probability and noise traces has ground energy $-4.5$ on the same graph; this explains the energy offset between the exact encoding and those traces. Running the specified $\gamma=0.02$, 200-step QGD gives probability $0.0833329$ for each of the twelve states, as recorded in \path{results/raw/tex\_rerun/sparse\_comparison\_tex.json}. The separate notebook \texttt{weight\_target} run has 26 edges, ground energy $-12$, and two ground states, \texttt{1000100101} and \texttt{1001100100}, each with probability approximately 0.499943.
+
+The dense validation matrix used in this study has 28 edges and five exact maximum independent sets. With $\gamma=0.1$, the QGD energy decreases from approximately $-5$ to $-11.369487$ at iteration 50 and reaches $-11.99999997$ at iteration 500. The five ground-state bitstrings are returned with equal probability $0.2$, demonstrating that the experiment exposes the degenerate minimum-energy solution family rather than a single representative. The AR$\geq$0.99 iteration claim is taken from \path{results/raw/tex\_rerun/G10\_06\_AR099\_comparison.json}; the 500-step energy trace is in \path{results/raw/tex\_rerun/G10\_06\_qgd\_run\_500.json}.
+
+\subsection{Baseline comparison}
+Running the comparison protocol on the sparse graph with the specified depths ($p=9$ for QAOA(COBYLA), $p=8,C=10$ for PFS(COBYLA), and $p=9,C=10$ for PFS(Adam)) produced energies $-3.4605$, $-3.2077$, and $-4.0489$, respectively. These values are the direct experiment results.  The complete baseline table contains 108 additional runs over the requested random sizes and densities. Mean energies for $p=0.5$ are included in the numerical record; the values are descriptive and are not interpreted as a universal ranking.
+\begin{table}[t]
+\centering
+\caption{Convergence comparison on the sparse test graph.}
+\begin{tabular}{lc}
+\toprule
+Method & Final energy \\
+\midrule
+QAOA(COBYLA), $p=9$ & $-3.4605$ \\
+QAOA+PFS(COBYLA), $p=8,C=10$ & $-3.2077$ \\
+QAOA+PFS(Adam), $p=9,C=10$ & $-4.0489$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{figures/G10_01_convergence_notebook_exact.png}
+\caption{Convergence curves on the same $G(10,0.1)$ graph using the notebook initialization and optimizer settings over 300 plotted steps: QGD, QAOA(COBYLA) $p=9$, QAOA+PFS(COBYLA) $p=8,C=10$, and QAOA+PFS(Adam) $p=9,C=10$.}
+\label{fig:texconvergence}
+\end{figure}
+
+
+
+\subsection{Scale and perturbations}
+For fixed QGD parameters, the mean optimal probability was approximately 1.00 for $n=6$ and $n=8$, and approximately 0.667 for $n=10$ and $n=12$ when averaging three edge densities and three random seeds per size. This is evidence of a scale-dependent regime, not a speedup claim. The perturbation sweep contains 90 runs covering no noise, Gaussian noise, uniform noise, and multiplicative operator perturbations. The numerical record contains the resulting optimal-probability values.
+
+
+\subsection{Gaussian-noise QGD}
+Following the notebook noise model, each QGD step first applies the update $D=I-2\gamma H$, then adds independent Gaussian state noise with mean $0$ and standard deviation $0.1/3$, and finally renormalizes the state. On $G(10,0.1)$ we use 200 iterations and set $\gamma=0.1$ for the Gaussian-state run. The clean QGD and operator-perturbation controls retain the notebook setting $\gamma=0.02$; the operator perturbation has $\sigma=0.3$. The clean, Gaussian-noise, and operator-perturbation final energies are $-4.499995$, $-2.492115$, and $-4.499995$, respectively. The three energy traces are stored in \path{results/raw/noise/G10\_01\_noise\_comparison.json}.
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{figures/G10_01_noise_operator_comparison.png}
+\caption{Normalized $AE_t$ for clean QGD, Gaussian state noise ($\gamma=0.1$), and operator perturbations on $G(10,0.1)$.}
+\label{fig:gaussiannoise}
+\end{figure}
+
+\subsection{Operator perturbation and interference tolerance}
+The operator-perturbation experiment changes the update operator itself rather than adding a perturbation to the state. At iteration $t$ we draw independent $\delta_i\sim\mathcal{N}(0,\sigma^2)$ and use
+\begin{equation}
+ H_t^{\mathrm{pert}}=H_{MIS}+\sum_{i=1}^{n}\delta_i Z_i,
+ \qquad
+ |\psi_{t+1}\rangle=\frac{(I-2\gamma H_t^{\mathrm{pert}})|\psi_t\rangle}{\|(I-2\gamma H_t^{\mathrm{pert}})|\psi_t\rangle\|}.
+\end{equation}
+This model represents coefficient and operator errors in the encoded Hamiltonian. The original QGD study also evaluates Gaussian and random errors when solving Ising-encoded combinatorial problems~\cite{yi2024qgd}. On the same sparse graph we use $\gamma=0.02$, $\sigma=0.3$, and 200 iterations. The perturbed-operator run ends at energy $-4.499995$, essentially the same ground energy as clean QGD, and its normalized curve remains close to the clean curve in Fig.~\ref{fig:gaussiannoise}. In contrast, the state-noise run reaches $-2.492115$ and exhibits persistent fluctuations. Together, the two tested perturbation models show that QGD retains the low-energy solution under operator perturbations and remains functional under additive state noise, indicating good interference tolerance for this small MIS instance. This conclusion is restricted to the tested graph, noise scale, and iteration budget.
+
+\section{Network Maximum Flow}
+A directed capacitated network is a graph $N=(V,E,c)$ with source $s$, sink $t$, and nonnegative edge capacities $c_{ij}$. A flow $f_{ij}$ must satisfy $0\leq f_{ij}\leq c_{ij}$ and flow conservation $\sum_j f_{ji}=\sum_j f_{ij}$ at every vertex other than $s$ and $t$. The objective is to maximize the amount leaving $s$, which equals the amount entering $t$. For a cut $(S,S^c)$ with $s\in S$ and $t\in S^c$, its capacity is $\sum_{i\in S,j\in S^c}c_{ij}$. The max-flow min-cut theorem gives $\max_f |f|=\min_{(S,S^c)}\operatorname{cap}(S,S^c)$.
+
+For a QGD encoding, a binary variable $y_i$ indicates whether vertex $i$ is on the source side of the cut. This cut-to-Ising reduction follows the general formulation of NP optimization problems~\cite{lucas2014ising}; related QAOA constructions for graph cuts are discussed by Wang et al.~\cite{wang2025maxcutqaoa}. The directed cut objective is
+\begin{equation}
+ C_{cut}(y)=\sum_{(i,j)\in E}c_{ij}y_i(1-y_j),
+\end{equation}
+with a penalty $\lambda(1-y_s-y_t)^2$ enforcing $y_s=1$ and $y_t=0$ (or the opposite convention). Substituting $y_i=(1-Z_i)/2$ gives a diagonal Pauli-Z Hamiltonian. QGD minimizes this Hamiltonian, decodes the lowest-energy bitstring as a cut, and then checks the cut capacity and the corresponding flow constraints.
+
+For the instance used here, the edges are $s\to a$ (3), $s\to b$ (2), $a\to b$ (1), $a\to t$ (2), and $b\to t$ (3). The cut $S=\{s\}$ has capacity $3+2=5$, and no cut has smaller capacity. A feasible maximum flow sends 3 units from $s$ to $a$, 2 from $s$ to $b$, 1 from $a$ to $b$, 2 from $a$ to $t$, and 3 from $b$ to $t$. The flow value is 5; all capacity and conservation checks pass.
+
+\section{0--1 Knapsack}
+Given $n$ items, item $i$ has value $d_i$ and weight $w_i$. A binary variable $x_i=1$ means that the item is selected. For capacity $W$, the 0--1 knapsack problem is
+\begin{equation}
+ \max_{x\in\{0,1\}^n}\sum_i d_i x_i
+ \quad\text{subject to}\quad \sum_i w_i x_i\leq W.
+\end{equation}
+To obtain an unconstrained Ising objective, the implementation minimizes the negative value with a quadratic capacity penalty,
+\begin{equation}
+ H_{KP}(x)=-\sum_i d_i x_i+\lambda\left(W-\sum_i w_i x_i\right)^2.
+\end{equation}
+For the inequality constraint, one may introduce a nonnegative slack variable $s$ and impose $\sum_iw_ix_i+s=W$; the original implementation instead evaluates the equality penalty for the relevant capacities and selects the lowest feasible energy. Substituting $x_i=(1-Z_i)/2$ gives a diagonal Pauli-Z Hamiltonian. QGD searches its lowest-energy state, after which the bitstring is decoded and checked for weight feasibility and value.
+
+For the instance used in the application material, the values are $(8,4,5,6,9)$ and the weights are $(1,1,1,4,2)$. At capacity $W=5$, exhaustive enumeration gives the bitstring $11101$: items $0,1,2,4$ are selected, with total weight $1+1+1+2=5$ and total value $8+4+5+9=26$. The decoded solution is feasible and attains the exact optimum for this instance.
+
+\section{Extensions and Limitations}
+The extension scripts provide exact checks rather than quantum performance claims. NetworkX verifies a five-unit maximum flow with flow conservation and capacity constraints. A dynamic-programming oracle finds value 26 for the capacity-5 instance described above. These checks establish executable problem definitions for future Hamiltonian encodings. The current study is limited by small sizes, three random seeds, fixed QGD hyperparameters, and a preliminary perturbation model. The baseline optimizer budgets are deliberately modest and should not be read as a complete hyperparameter search.
+
+\section{Conclusion}
+QGD reaches the exact MIS ground space on the tested sparse and dense instances and exposes the full family of degenerate maximum independent sets. The baseline comparison shows how solution quality changes with circuit depth and optimizer choice. The perturbation study adds two distinct interference models: additive Gaussian state noise and random operator coefficients. Operator perturbations leave the final energy essentially unchanged, while Gaussian state noise degrades concentration but still keeps the iteration in the low-energy region for the tested $\gamma=0.1$ setting. These results support good interference tolerance of QGD on this small instance, while the claim remains limited to the tested noise scales and simulation budget. Finally, the maximum-flow and 0--1 knapsack sections define the constraints, map them to diagonal Hamiltonians, and verify concrete feasible optima, providing a direct route for extending QGD beyond MIS.
+
+\appendix
+\section{Complete experiment record}
+The complete experiment record is maintained with the project source and scripts at \url{https://github.com/justguessmynam/Quantum-Gradient-Descent-for-Combinatorial-Optimization}. The dense validation uses the explicit $G(10,0.6)$ adjacency matrix and the stated QGD settings. The sparse comparison uses the explicit $G(10,0.1)$ matrix, enumerates its twelve size-five MIS solutions, and evaluates QAOA(COBYLA), QAOA+PFS(COBYLA), and QAOA+PFS(Adam) over layers $p=1,\ldots,11$. The convergence comparison uses $p=9$, $p=8,C=10$, and $p=9,C=10$, respectively. The standalone commands in \texttt{README.md} generate the records under \texttt{results/raw/} and cover the MIS encoding, baseline comparison, perturbation study, scale statistics, maximum-flow check, and 0--1 knapsack check.
+
+The source files are preserved in \texttt{paper/source\_material/}; the historical notebooks are included in the repository under the original-materials directory.
+
+{\small\bibliographystyle{ieeenat_fullname}\bibliography{main}}
+\end{document}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

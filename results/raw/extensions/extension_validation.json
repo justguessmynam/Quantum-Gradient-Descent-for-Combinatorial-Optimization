@@ -1,0 +1,35 @@
+{
+  "network_max_flow": {
+    "problem": "network_max_flow",
+    "max_flow": 5,
+    "flow_conservation": true,
+    "capacity_constraints": true,
+    "flow": {
+      "s": {
+        "a": 3,
+        "b": 2
+      },
+      "a": {
+        "b": 1,
+        "t": 2
+      },
+      "b": {
+        "t": 3
+      },
+      "t": {}
+    }
+  },
+  "knapsack": {
+    "problem": "0_1_knapsack",
+    "capacity": 5,
+    "best_value": 26,
+    "chosen_items": [
+      0,
+      1,
+      2,
+      4
+    ],
+    "weight": 5,
+    "capacity_violation": false
+  }
+}

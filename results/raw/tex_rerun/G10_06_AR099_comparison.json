@@ -1,0 +1,23 @@
+{
+  "graph": "G(10,0.6)",
+  "enumeration_states": 1024,
+  "qgd_iterations_to_threshold": 95,
+  "ground_energy": -12.0,
+  "energy_at_95": -11.880306163018913,
+  "AR_at_95": 0.9900255135849094,
+  "ground_state_bitstrings": [
+    "0010100100",
+    "0100100100",
+    "1000000110",
+    "1100000001",
+    "1100000100"
+  ],
+  "ground_state_probabilities": [
+    0.17736759668835145,
+    0.17736759668835145,
+    0.17736759668835145,
+    0.17736759668835145,
+    0.17736759668835145
+  ],
+  "figure": "paper\\figures\\dense_validation_AR099.png"
+}
