@@ -1,10 +1,12 @@
 {
   "graph": "G(10,0.6)",
+  "gamma": 0.02,
+  "shifted_hamiltonian": false,
   "enumeration_states": 1024,
-  "qgd_iterations_to_threshold": 95,
+  "qgd_iterations_to_threshold": 65,
   "ground_energy": -12.0,
-  "energy_at_95": -11.880306163018913,
-  "AR_at_95": 0.9900255135849094,
+  "energy_at_threshold": -11.88195027095429,
+  "AR_at_threshold": 0.9901625225795242,
   "ground_state_bitstrings": [
     "0010100100",
     "0100100100",
@@ -13,11 +15,10 @@
     "1100000100"
   ],
   "ground_state_probabilities": [
-    0.17736759668835145,
-    0.17736759668835145,
-    0.17736759668835145,
-    0.17736759668835145,
-    0.17736759668835145
-  ],
-  "figure": "paper\\figures\\dense_validation_AR099.png"
+    0.1776242763298979,
+    0.1776242763298979,
+    0.1776242763298979,
+    0.1776242763298979,
+    0.1776242763298979
+  ]
 }

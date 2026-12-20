@@ -56,7 +56,7 @@ After a Hadamard transform on the auxiliary register, measuring the all-zero aux
 \begin{equation}
 \ket{X^{(t+1)}}=\frac{\sum_i d_iD_i\ket{X^{(t)}}}{\left\|\sum_i d_iD_i\ket{X^{(t)}}\right\|}.
 \end{equation}
-In the numerical MIS experiment, this update is evaluated directly with the state vector while preserving the same operator, learning rate, energy trace, and normalization convention. All QGD dynamical runs use this $H_0$ convention; no constant-shifted Hamiltonian is used in the experiments. The dense-graph validation uses $\gamma=0.1$; the sparse-graph experiment uses $\gamma=0.02$.
+In the numerical MIS experiment, this update is evaluated directly with the state vector while preserving the same operator, learning rate, energy trace, and normalization convention. All QGD dynamical runs use this $H_0$ convention; no constant-shifted Hamiltonian is used in the experiments. The dense-graph validation uses $\gamma=0.02$; the sparse-graph experiment also uses $\gamma=0.02$.
 
 \subsection{QGD procedure for MIS}
 Given an adjacency matrix $W$, the implementation constructs $Z_i=I^{\otimes i-1}\otimes Z\otimes I^{\otimes(n-i)}$ and initializes
@@ -98,11 +98,11 @@ W=\begin{bmatrix}
 0&0&0&1&1&1&0&1&1&0
 \end{bmatrix}.
 \end{equation}
-Exhaustive search gives the theoretical maximum independent set $\{0,1,7\}$ with cardinality three. QGD identifies five maximum independent sets, $\{2,4,7\}$, $\{1,4,7\}$, $\{0,7,8\}$, $\{0,1,9\}$, and $\{0,1,7\}$; every set passes the independent-set check. With $\gamma=0.1$, the first iteration satisfying $\mathrm{AR}\geq0.99$ is iteration 95. At this point the energy is $-11.880306$ and $\mathrm{AR}=0.990026$, which we take as the convergence point. Exhaustive enumeration evaluates all $2^{10}=1024$ bitstrings to identify the five maximum independent sets, whereas QGD reaches the stated convergence criterion after 95 iterations. At this convergence point, the five ground-state bitstrings $0010100100$, $0100100100$, $1000000110$, $1100000001$, and $1100000100$ each have probability approximately $0.17737$. The probability bars and the complete 500-iteration convergence curve, with iteration 95 marked, are shown in Fig.~\ref{fig:densevalidation}.
+Exhaustive search gives the theoretical maximum independent set $\{0,1,7\}$ with cardinality three. QGD identifies five maximum independent sets, $\{2,4,7\}$, $\{1,4,7\}$, $\{0,7,8\}$, $\{0,1,9\}$, and $\{0,1,7\}$; every set passes the independent-set check. With $\gamma=0.02$, the first iteration satisfying $\mathrm{AR}\geq0.99$ is iteration 65. At this point the energy is $-11.881950$ and $\mathrm{AR}=0.990163$, which we take as the convergence point. Exhaustive enumeration evaluates all $2^{10}=1024$ bitstrings to identify the five maximum independent sets, whereas QGD reaches the stated convergence criterion after 65 iterations. At this convergence point, the five ground-state bitstrings $0010100100$, $0100100100$, $1000000110$, $1100000001$, and $1100000100$ each have probability approximately $0.17762$. The probability bars and the complete 500-iteration convergence curve, with iteration 65 marked, are shown in Fig.~\ref{fig:densevalidation}.
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{figures/dense_validation_AR099.png}
-\caption{QGD validation at the first convergence point $\mathrm{AR}\geq0.99$: five output bitstrings and the complete 500-iteration energy curve; the vertical marker indicates iteration 95.}
+\caption{QGD validation at the first convergence point $\mathrm{AR}\geq0.99$: five output bitstrings and the complete 500-iteration energy curve; the vertical marker indicates iteration 65.}
 \label{fig:densevalidation}
 \end{figure}
 

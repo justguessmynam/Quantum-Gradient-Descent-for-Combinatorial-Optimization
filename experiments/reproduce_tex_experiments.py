@@ -20,7 +20,7 @@ def qgd_report(a,gamma,iterations):
 
 def main():
     out=Path(__file__).resolve().parents[1]/'results'/'raw'/'tex_rerun';out.mkdir(parents=True,exist_ok=True)
-    dense={'source':'paper/main.tex','graph':DENSE_TEX.tolist(),'qgd':qgd_report(DENSE_TEX,0.1,50),'clean_exact':ground_states(DENSE_TEX).__dict__}
+    dense={'source':'paper/main.tex','graph':DENSE_TEX.tolist(),'qgd':qgd_report(DENSE_TEX,0.02,500),'clean_exact':ground_states(DENSE_TEX).__dict__}
     sparse={'source':'paper/main.tex','graph':HISTORICAL_SPARSE_10.tolist(),'qgd':qgd_report(HISTORICAL_SPARSE_10,0.02,200),'clean_exact':ground_states(HISTORICAL_SPARSE_10).__dict__}
     sparse['baselines']=[]
     t=time.perf_counter()
