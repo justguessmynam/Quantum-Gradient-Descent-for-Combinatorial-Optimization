@@ -1,0 +1,931 @@
+{
+  "problem": "0_1_knapsack_qgd",
+  "values": [
+    8,
+    4,
+    5,
+    6,
+    9,
+    10,
+    2,
+    45,
+    10,
+    3
+  ],
+  "weights": [
+    1,
+    1,
+    1,
+    4,
+    2,
+    1,
+    3,
+    5,
+    8,
+    4
+  ],
+  "settings": {
+    "gamma": 2.0,
+    "epsilon": 1e-05,
+    "iterations": 10000,
+    "capacities": [
+      1,
+      20
+    ]
+  },
+  "runs": [
+    {
+      "capacity": 1,
+      "energy": 164.02921854730923,
+      "states": [
+        {
+          "bitstring": "0000010000",
+          "probability": 0.9963481347105544,
+          "selected_items": [
+            5
+          ],
+          "total_weight": 1,
+          "total_value": 10,
+          "feasible": true
+        },
+        {
+          "bitstring": "1000000000",
+          "probability": 0.0018257837270712885,
+          "selected_items": [
+            0
+          ],
+          "total_weight": 1,
+          "total_value": 8,
+          "feasible": true
+        },
+        {
+          "bitstring": "1000010000",
+          "probability": 0.0018257837270712885,
+          "selected_items": [
+            0,
+            5
+          ],
+          "total_weight": 2,
+          "total_value": 18,
+          "feasible": false
+        }
+      ]
+    },
+    {
+      "capacity": 2,
+      "energy": 132.00225045267575,
+      "states": [
+        {
+          "bitstring": "1000010000",
+          "probability": 0.9998164413476393,
+          "selected_items": [
+            0,
+            5
+          ],
+          "total_weight": 2,
+          "total_value": 18,
+          "feasible": true
+        }
+      ]
+    },
+    {
+      "capacity": 3,
+      "energy": 112.24752079793247,
+      "states": [
+        {
+          "bitstring": "1010010000",
+          "probability": 0.9382266264536631,
+          "selected_items": [
+            0,
+            2,
+            5
+          ],
+          "total_weight": 3,
+          "total_value": 23,
+          "feasible": true
+        },
+        {
+          "bitstring": "1100010000",
+          "probability": 0.061737966968445926,
+          "selected_items": [
+            0,
+            1,
+            5
+          ],
+          "total_weight": 3,
+          "total_value": 22,
+          "feasible": true
+        }
+      ]
+    },
+    {
+      "capacity": 4,
+      "energy": 64.00000005388445,
+      "states": [
+        {
+          "bitstring": "0000000100",
+          "probability": 0.9999999983162491,
+          "selected_items": [
+            7
+          ],
+          "total_weight": 5,
+          "total_value": 45,
+          "feasible": false
+        }
+      ]
+    },
+    {
+      "capacity": 5,
+      "energy": 24.024681027304776,
+      "states": [
+        {
+          "bitstring": "0000000100",
+          "probability": 0.49845867328548854,
+          "selected_items": [
+            7
+          ],
+          "total_weight": 5,
+          "total_value": 45,
+          "feasible": true
+        },
+        {
+          "bitstring": "0000010100",
+          "probability": 0.49845867328548854,
+          "selected_items": [
+            5,
+            7
+          ],
+          "total_weight": 6,
+          "total_value": 55,
+          "feasible": false
+        },
+        {
+          "bitstring": "1000000100",
+          "probability": 0.003081042526211892,
+          "selected_items": [
+            0,
+            7
+          ],
+          "total_weight": 6,
+          "total_value": 53,
+          "feasible": false
+        }
+      ]
+    },
+    {
+      "capacity": 6,
+      "energy": -15.892427527930835,
+      "states": [
+        {
+          "bitstring": "0000010100",
+          "probability": 0.9865660266099954,
+          "selected_items": [
+            5,
+            7
+          ],
+          "total_weight": 6,
+          "total_value": 55,
+          "feasible": true
+        },
+        {
+          "bitstring": "1000000100",
+          "probability": 0.006712904253050904,
+          "selected_items": [
+            0,
+            7
+          ],
+          "total_weight": 6,
+          "total_value": 53,
+          "feasible": true
+        },
+        {
+          "bitstring": "1000010100",
+          "probability": 0.006712904253050904,
+          "selected_items": [
+            0,
+            5,
+            7
+          ],
+          "total_weight": 7,
+          "total_value": 63,
+          "feasible": false
+        }
+      ]
+    },
+    {
+      "capacity": 7,
+      "energy": -47.991351009441516,
+      "states": [
+        {
+          "bitstring": "1000010100",
+          "probability": 0.9993042912439416,
+          "selected_items": [
+            0,
+            5,
+            7
+          ],
+          "total_weight": 7,
+          "total_value": 63,
+          "feasible": true
+        }
+      ]
+    },
+    {
+      "capacity": 8,
+      "energy": -67.67099977641291,
+      "states": [
+        {
+          "bitstring": "1010010100",
+          "probability": 0.9181052172137083,
+          "selected_items": [
+            0,
+            2,
+            5,
+            7
+          ],
+          "total_weight": 8,
+          "total_value": 68,
+          "feasible": true
+        },
+        {
+          "bitstring": "1100010100",
+          "probability": 0.08177757692921,
+          "selected_items": [
+            0,
+            1,
+            5,
+            7
+          ],
+          "total_weight": 8,
+          "total_value": 67,
+          "feasible": true
+        }
+      ]
+    },
+    {
+      "capacity": 9,
+      "energy": -83.99454092060445,
+      "states": [
+        {
+          "bitstring": "1000110100",
+          "probability": 0.4997811495064551,
+          "selected_items": [
+            0,
+            4,
+            5,
+            7
+          ],
+          "total_weight": 9,
+          "total_value": 72,
+          "feasible": true
+        },
+        {
+          "bitstring": "1110010100",
+          "probability": 0.4997811495064551,
+          "selected_items": [
+            0,
+            1,
+            2,
+            5,
+            7
+          ],
+          "total_weight": 9,
+          "total_value": 72,
+          "feasible": true
+        }
+      ]
+    },
+    {
+      "capacity": 10,
+      "energy": -103.64806446811149,
+      "states": [
+        {
+          "bitstring": "1010110100",
+          "probability": 0.9122562700353685,
+          "selected_items": [
+            0,
+            2,
+            4,
+            5,
+            7
+          ],
+          "total_weight": 10,
+          "total_value": 77,
+          "feasible": true
+        },
+        {
+          "bitstring": "1100110100",
+          "probability": 0.08766463288589986,
+          "selected_items": [
+            0,
+            1,
+            4,
+            5,
+            7
+          ],
+          "total_weight": 10,
+          "total_value": 76,
+          "feasible": true
+        }
+      ]
+    },
+    {
+      "capacity": 11,
+      "energy": -119.99999999945423,
+      "states": [
+        {
+          "bitstring": "1110110100",
+          "probability": 0.9999999999877855,
+          "selected_items": [
+            0,
+            1,
+            2,
+            4,
+            5,
+            7
+          ],
+          "total_weight": 11,
+          "total_value": 81,
+          "feasible": true
+        }
+      ]
+    },
+    {
+      "capacity": 12,
+      "energy": -91.85087118552201,
+      "states": [
+        {
+          "bitstring": "1000111100",
+          "probability": 0.3217884433021947,
+          "selected_items": [
+            0,
+            4,
+            5,
+            6,
+            7
+          ],
+          "total_weight": 12,
+          "total_value": 74,
+          "feasible": true
+        },
+        {
+          "bitstring": "1011010100",
+          "probability": 0.3217884433021947,
+          "selected_items": [
+            0,
+            2,
+            3,
+            5,
+            7
+          ],
+          "total_weight": 12,
+          "total_value": 74,
+          "feasible": true
+        },
+        {
+          "bitstring": "1101010100",
+          "probability": 0.03339697094338952,
+          "selected_items": [
+            0,
+            1,
+            3,
+            5,
+            7
+          ],
+          "total_weight": 12,
+          "total_value": 73,
+          "feasible": true
+        },
+        {
+          "bitstring": "1110011100",
+          "probability": 0.3217884433021947,
+          "selected_items": [
+            0,
+            1,
+            2,
+            5,
+            6,
+            7
+          ],
+          "total_weight": 12,
+          "total_value": 74,
+          "feasible": true
+        }
+      ]
+    },
+    {
+      "capacity": 13,
+      "energy": -111.02092695767303,
+      "states": [
+        {
+          "bitstring": "1001110100",
+          "probability": 0.08103135150371372,
+          "selected_items": [
+            0,
+            3,
+            4,
+            5,
+            7
+          ],
+          "total_weight": 13,
+          "total_value": 78,
+          "feasible": true
+        },
+        {
+          "bitstring": "1010111100",
+          "probability": 0.7564926220942737,
+          "selected_items": [
+            0,
+            2,
+            4,
+            5,
+            6,
+            7
+          ],
+          "total_weight": 13,
+          "total_value": 79,
+          "feasible": true
+        },
+        {
+          "bitstring": "1100111100",
+          "probability": 0.08103135150371372,
+          "selected_items": [
+            0,
+            1,
+            4,
+            5,
+            6,
+            7
+          ],
+          "total_weight": 13,
+          "total_value": 78,
+          "feasible": true
+        },
+        {
+          "bitstring": "1111010100",
+          "probability": 0.08103135150371372,
+          "selected_items": [
+            0,
+            1,
+            2,
+            3,
+            5,
+            7
+          ],
+          "total_weight": 13,
+          "total_value": 78,
+          "feasible": true
+        }
+      ]
+    },
+    {
+      "capacity": 14,
+      "energy": -127.7793832639535,
+      "states": [
+        {
+          "bitstring": "1011110100",
+          "probability": 0.4732940134635409,
+          "selected_items": [
+            0,
+            2,
+            3,
+            4,
+            5,
+            7
+          ],
+          "total_weight": 14,
+          "total_value": 83,
+          "feasible": true
+        },
+        {
+          "bitstring": "1101110100",
+          "probability": 0.052615928086749295,
+          "selected_items": [
+            0,
+            1,
+            3,
+            4,
+            5,
+            7
+          ],
+          "total_weight": 14,
+          "total_value": 82,
+          "feasible": true
+        },
+        {
+          "bitstring": "1110111100",
+          "probability": 0.4732940134635409,
+          "selected_items": [
+            0,
+            1,
+            2,
+            4,
+            5,
+            6,
+            7
+          ],
+          "total_weight": 14,
+          "total_value": 83,
+          "feasible": true
+        }
+      ]
+    },
+    {
+      "capacity": 15,
+      "energy": -143.98130814972453,
+      "states": [
+        {
+          "bitstring": "1110110101",
+          "probability": 0.0015576539794872135,
+          "selected_items": [
+            0,
+            1,
+            2,
+            4,
+            5,
+            7,
+            9
+          ],
+          "total_weight": 15,
+          "total_value": 84,
+          "feasible": true
+        },
+        {
+          "bitstring": "1111110100",
+          "probability": 0.9984423459638363,
+          "selected_items": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            7
+          ],
+          "total_weight": 15,
+          "total_value": 87,
+          "feasible": true
+        }
+      ]
+    },
+    {
+      "capacity": 16,
+      "energy": -115.87698797955997,
+      "states": [
+        {
+          "bitstring": "1001111100",
+          "probability": 0.49373168732884515,
+          "selected_items": [
+            0,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "total_weight": 16,
+          "total_value": 80,
+          "feasible": true
+        },
+        {
+          "bitstring": "1010010110",
+          "probability": 0.007142737912844103,
+          "selected_items": [
+            0,
+            2,
+            5,
+            7,
+            8
+          ],
+          "total_weight": 16,
+          "total_value": 78,
+          "feasible": true
+        },
+        {
+          "bitstring": "1111011100",
+          "probability": 0.49373168732884515,
+          "selected_items": [
+            0,
+            1,
+            2,
+            3,
+            5,
+            6,
+            7
+          ],
+          "total_weight": 16,
+          "total_value": 80,
+          "feasible": true
+        }
+      ]
+    },
+    {
+      "capacity": 17,
+      "energy": -135.48433261984343,
+      "states": [
+        {
+          "bitstring": "1000110110",
+          "probability": 0.001706568575312141,
+          "selected_items": [
+            0,
+            4,
+            5,
+            7,
+            8
+          ],
+          "total_weight": 17,
+          "total_value": 82,
+          "feasible": true
+        },
+        {
+          "bitstring": "1010111101",
+          "probability": 0.001706568575312141,
+          "selected_items": [
+            0,
+            2,
+            4,
+            5,
+            6,
+            7,
+            9
+          ],
+          "total_weight": 17,
+          "total_value": 82,
+          "feasible": true
+        },
+        {
+          "bitstring": "1011111100",
+          "probability": 0.8839295349034512,
+          "selected_items": [
+            0,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "total_weight": 17,
+          "total_value": 85,
+          "feasible": true
+        },
+        {
+          "bitstring": "1101111100",
+          "probability": 0.1100898436028087,
+          "selected_items": [
+            0,
+            1,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "total_weight": 17,
+          "total_value": 84,
+          "feasible": true
+        },
+        {
+          "bitstring": "1110010110",
+          "probability": 0.001706568575312141,
+          "selected_items": [
+            0,
+            1,
+            2,
+            5,
+            7,
+            8
+          ],
+          "total_weight": 17,
+          "total_value": 82,
+          "feasible": true
+        }
+      ]
+    },
+    {
+      "capacity": 18,
+      "energy": -151.7868825837368,
+      "states": [
+        {
+          "bitstring": "1010110110",
+          "probability": 0.01645833873476866,
+          "selected_items": [
+            0,
+            2,
+            4,
+            5,
+            7,
+            8
+          ],
+          "total_weight": 18,
+          "total_value": 87,
+          "feasible": true
+        },
+        {
+          "bitstring": "1011110101",
+          "probability": 0.002135643472877379,
+          "selected_items": [
+            0,
+            2,
+            3,
+            4,
+            5,
+            7,
+            9
+          ],
+          "total_weight": 18,
+          "total_value": 86,
+          "feasible": true
+        },
+        {
+          "bitstring": "1100110110",
+          "probability": 0.002135643472877379,
+          "selected_items": [
+            0,
+            1,
+            4,
+            5,
+            7,
+            8
+          ],
+          "total_weight": 18,
+          "total_value": 86,
+          "feasible": true
+        },
+        {
+          "bitstring": "1110111101",
+          "probability": 0.002135643472877379,
+          "selected_items": [
+            0,
+            1,
+            2,
+            4,
+            5,
+            6,
+            7,
+            9
+          ],
+          "total_weight": 18,
+          "total_value": 86,
+          "feasible": true
+        },
+        {
+          "bitstring": "1111111100",
+          "probability": 0.9768522248457921,
+          "selected_items": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "total_weight": 18,
+          "total_value": 89,
+          "feasible": true
+        }
+      ]
+    },
+    {
+      "capacity": 19,
+      "energy": -159.52151550092242,
+      "states": [
+        {
+          "bitstring": "1110110110",
+          "probability": 0.8803788793554753,
+          "selected_items": [
+            0,
+            1,
+            2,
+            4,
+            5,
+            7,
+            8
+          ],
+          "total_weight": 19,
+          "total_value": 91,
+          "feasible": true
+        },
+        {
+          "bitstring": "1111110101",
+          "probability": 0.11962112024719135,
+          "selected_items": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            7,
+            9
+          ],
+          "total_weight": 19,
+          "total_value": 90,
+          "feasible": true
+        }
+      ]
+    },
+    {
+      "capacity": 20,
+      "energy": -131.46379965344983,
+      "states": [
+        {
+          "bitstring": "1000111110",
+          "probability": 0.29109223047747307,
+          "selected_items": [
+            0,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "total_weight": 20,
+          "total_value": 84,
+          "feasible": true
+        },
+        {
+          "bitstring": "1001111101",
+          "probability": 0.0411628756777375,
+          "selected_items": [
+            0,
+            3,
+            4,
+            5,
+            6,
+            7,
+            9
+          ],
+          "total_weight": 20,
+          "total_value": 83,
+          "feasible": true
+        },
+        {
+          "bitstring": "1011010110",
+          "probability": 0.29109223047747307,
+          "selected_items": [
+            0,
+            2,
+            3,
+            5,
+            7,
+            8
+          ],
+          "total_weight": 20,
+          "total_value": 84,
+          "feasible": true
+        },
+        {
+          "bitstring": "1101010110",
+          "probability": 0.0411628756777375,
+          "selected_items": [
+            0,
+            1,
+            3,
+            5,
+            7,
+            8
+          ],
+          "total_weight": 20,
+          "total_value": 83,
+          "feasible": true
+        },
+        {
+          "bitstring": "1110011110",
+          "probability": 0.29109223047747307,
+          "selected_items": [
+            0,
+            1,
+            2,
+            5,
+            6,
+            7,
+            8
+          ],
+          "total_weight": 20,
+          "total_value": 84,
+          "feasible": true
+        },
+        {
+          "bitstring": "1111011101",
+          "probability": 0.0411628756777375,
+          "selected_items": [
+            0,
+            1,
+            2,
+            3,
+            5,
+            6,
+            7,
+            9
+          ],
+          "total_weight": 20,
+          "total_value": 83,
+          "feasible": true
+        }
+      ]
+    }
+  ]
+}

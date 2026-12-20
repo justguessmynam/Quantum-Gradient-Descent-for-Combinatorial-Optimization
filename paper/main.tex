@@ -1,4 +1,4 @@
-\documentclass[10pt,twocolumn,letterpaper]{article}
+﻿\documentclass[10pt,twocolumn,letterpaper]{article}
 \usepackage{cvpr}
 \input{preamble}
 \newcommand{\ket}[1]{\lvert #1\rangle}
@@ -189,7 +189,11 @@ For a QGD encoding, a binary variable $y_i$ indicates whether vertex $i$ is on t
 \end{equation}
 with a penalty $\lambda(1-y_s-y_t)^2$ enforcing $y_s=1$ and $y_t=0$ (or the opposite convention). Substituting $y_i=(1-Z_i)/2$ gives a diagonal Pauli-Z Hamiltonian. QGD minimizes this Hamiltonian, decodes the lowest-energy bitstring as a cut, and then checks the cut capacity and the corresponding flow constraints.
 
-For the instance used here, the edges are $s\to a$ (3), $s\to b$ (2), $a\to b$ (1), $a\to t$ (2), and $b\to t$ (3). The cut $S=\{s\}$ has capacity $3+2=5$, and no cut has smaller capacity. A feasible maximum flow sends 3 units from $s$ to $a$, 2 from $s$ to $b$, 1 from $a$ to $b$, 2 from $a$ to $t$, and 3 from $b$ to $t$. The flow value is 5; all capacity and conservation checks pass.
+For the six-node weighted instance used in the QGD experiment, the capacity matrix is
+\begin{equation}
+W=\begin{bmatrix}0&5&8&0&0&0\\0&0&3&0&6&0\\0&0&0&7&0&0\\0&4&0&0&6&8\\0&0&0&0&0&7\\0&0&0&0&0&0\end{bmatrix}.
+\end{equation}
+The notebook setting uses $\gamma=2$, $\epsilon=10^{-4}$, and $100000$ QGD updates. The two dominant output states are $010111$ and $101000$, each with probability $0.5$, and the final Hamiltonian energy is $12$. Interpreting zero bits as the source side, $010111$ gives $S=\{0,2\}$ and a cut capacity of $12$, which equals the independently computed maximum-flow value. The second state is the opposite source/sink orientation and has directed cut capacity $3$ under this convention. The decoded cut and capacity checks are saved in \path{results/raw/extensions/network_max_flow_qgd.json}.
 
 \section{0--1 Knapsack}
 Given $n$ items, item $i$ has value $d_i$ and weight $w_i$. A binary variable $x_i=1$ means that the item is selected. For capacity $W$, the 0--1 knapsack problem is
@@ -203,22 +207,29 @@ To obtain an unconstrained Ising objective, the implementation minimizes the neg
 \end{equation}
 For the inequality constraint, one may introduce a nonnegative slack variable $s$ and impose $\sum_iw_ix_i+s=W$; the original implementation instead evaluates the equality penalty for the relevant capacities and selects the lowest feasible energy. Substituting $x_i=(1-Z_i)/2$ gives a diagonal Pauli-Z Hamiltonian. QGD searches its lowest-energy state, after which the bitstring is decoded and checked for weight feasibility and value.
 
-For the instance used in the application material, the values are $(8,4,5,6,9)$ and the weights are $(1,1,1,4,2)$. At capacity $W=5$, exhaustive enumeration gives the bitstring $11101$: items $0,1,2,4$ are selected, with total weight $1+1+1+2=5$ and total value $8+4+5+9=26$. The decoded solution is feasible and attains the exact optimum for this instance.
+The QGD experiment in the notebook uses ten items with values $(8,4,5,6,9,10,2,45,10,3)$ and weights $(1,1,1,4,2,1,3,5,8,4)$. It uses $\gamma=2$, $\epsilon=10^{-5}$, $10000$ updates per capacity, and sweeps capacities $1$ through $20$. At capacity $20$, the dominant decoded states have weight $20$ and values $84$ or $83$; the final energy is $-131.4638$. These states are feasible, but they do not attain the exact capacity-20 optimum of $91$, so this experiment is reported as a QGD extension result rather than an optimality claim. For reference, the five-item application instance has exact capacity-five solution $11101$, selecting items $0,1,2,4$ with weight $5$ and value $26$.
 
 \section{Extensions and Limitations}
-The extension scripts provide exact checks rather than quantum performance claims. NetworkX verifies a five-unit maximum flow with flow conservation and capacity constraints. A dynamic-programming oracle finds value 26 for the capacity-5 instance described above. These checks establish executable problem definitions for future Hamiltonian encodings. The current study is limited by small sizes, three random seeds, fixed QGD hyperparameters, and a preliminary perturbation model. The baseline optimizer budgets are deliberately modest and should not be read as a complete hyperparameter search.
+The extension scripts now include both the original QGD runs and classical checks. The network experiment reaches a decoded cut capacity of $12$, matching the maximum-flow value for its six-node instance. The knapsack sweep returns feasible decoded states, while its capacity-20 value ($84$) is below the exact optimum ($91$); this exposes the limitation of using the notebook's fixed QGD schedule for this extension. The five-item capacity-five oracle remains an exact value-$26$ check. The current study is limited by small sizes, three random seeds, fixed QGD hyperparameters, and a preliminary perturbation model. The baseline optimizer budgets are deliberately modest and should not be read as a complete hyperparameter search. Figure~\ref{fig:extensionqgd} summarizes the extension outputs.
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{qgd_extensions.png}
+\caption{QGD extension outputs. Left: decoded network cut capacities for the two dominant states. Right: feasible decoded knapsack value across capacities compared with exact enumeration.}
+\label{fig:extensionqgd}
+\end{figure}
 
 \section{Conclusion}
-QGD reaches the exact MIS ground space on the tested sparse and dense instances and exposes the full family of degenerate maximum independent sets. The baseline comparison shows how solution quality changes with circuit depth and optimizer choice. The perturbation study adds two distinct interference models: additive Gaussian state noise and random operator coefficients. Operator perturbations leave the final energy essentially unchanged, while Gaussian state noise degrades concentration but still keeps the iteration in the low-energy region for the tested $\gamma=0.1$ setting. These results support good interference tolerance of QGD on this small instance, while the claim remains limited to the tested noise scales and simulation budget. Finally, the maximum-flow and 0--1 knapsack sections define the constraints, map them to diagonal Hamiltonians, and verify concrete feasible optima, providing a direct route for extending QGD beyond MIS.
+QGD reaches the exact MIS ground space on the tested sparse and dense instances and exposes the full family of degenerate maximum independent sets. The baseline comparison shows how solution quality changes with circuit depth and optimizer choice. The perturbation study adds two distinct interference models: additive Gaussian state noise and random operator coefficients. Operator perturbations leave the final energy essentially unchanged, while Gaussian state noise degrades concentration but still keeps the iteration in the low-energy region for the tested $\gamma=0.1$ setting. These results support good interference tolerance of QGD on this small instance, while the claim remains limited to the tested noise scales and simulation budget. Finally, the maximum-flow and 0--1 knapsack sections define the constraints, map them to diagonal Hamiltonians, and report both the successful maximum-flow cut and the suboptimal capacity-20 knapsack result, making the limits of this extension explicit.
 
 \appendix
 \section{Complete experiment record}
-The complete experiment record is maintained with the project source and scripts at \url{https://github.com/justguessmynam/Quantum-Gradient-Descent-for-Combinatorial-Optimization}. The dense validation uses the explicit $G(10,0.6)$ adjacency matrix and the stated QGD settings. The sparse comparison uses the explicit $G(10,0.1)$ matrix, enumerates its twelve size-five MIS solutions, and evaluates QAOA(COBYLA), QAOA+PFS(COBYLA), and QAOA+PFS(Adam) over layers $p=1,\ldots,11$. The convergence comparison uses $p=9$, $p=8,C=10$, and $p=9,C=10$, respectively. The standalone commands in \texttt{README.md} generate the records under \texttt{results/raw/} and cover the MIS encoding, baseline comparison, perturbation study, scale statistics, maximum-flow check, and 0--1 knapsack check.
+The complete experiment record is maintained with the project source and scripts at \url{https://github.com/justguessmynam/Quantum-Gradient-Descent-for-Combinatorial-Optimization}. The dense validation uses the explicit $G(10,0.6)$ adjacency matrix and the stated QGD settings. The sparse comparison uses the explicit $G(10,0.1)$ matrix, enumerates its twelve size-five MIS solutions, and evaluates QAOA(COBYLA), QAOA+PFS(COBYLA), and QAOA+PFS(Adam) over layers $p=1,\ldots,11$. The convergence comparison uses $p=9$, $p=8,C=10$, and $p=9,C=10$, respectively. The standalone commands in \texttt{README.md} generate the records under \texttt{results/raw/} and cover the MIS encoding, baseline comparison, perturbation study, scale statistics, maximum-flow check, 0--1 knapsack check, and the original network/knapsack QGD extension runs.
 
-The source files are preserved in \texttt{paper/source\_material/}; the historical notebooks are included in the repository under the original-materials directory.
+The repository contains only the standalone scripts, paper sources, figures, and result records needed for the reported experiments.
 
 {\small\bibliographystyle{ieeenat_fullname}\bibliography{main}}
 \end{document}
+
 
 
 

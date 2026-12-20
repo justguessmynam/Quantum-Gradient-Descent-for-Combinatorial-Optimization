@@ -34,6 +34,7 @@ python experiments/run_notebook_exact_convergence.py
 python experiments/run_noise_experiments.py
 python experiments/run_mis_statistics.py
 python experiments/run_extensions.py
+python experiments/run_qgd_extensions.py
 ```
 
 
@@ -46,6 +47,7 @@ python experiments/run_extensions.py
 5. `run_noise_experiments.py`: clean, Gaussian, uniform, and operator perturbation records.
 6. `run_mis_statistics.py`: multi-size and multi-seed MIS statistics.
 7. `run_extensions.py`: exact network maximum-flow and 0-1 knapsack checks.
+8. `run_qgd_extensions.py`: QGD network-cut and 0-1 knapsack runs from the original notebook settings.
 
 ## Compile the paper
 
