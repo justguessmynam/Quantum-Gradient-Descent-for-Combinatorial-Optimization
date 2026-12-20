@@ -1,6 +1,6 @@
-numpy==1.26.4
+﻿numpy==1.26.4
 scipy>=1.14
 matplotlib>=3.8
 networkx>=3.2
-torch==2.6.0
+torch==2.16.0
 mindquantum==0.13.0

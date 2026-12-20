@@ -4,13 +4,13 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from qgd_mis.mis import objective_C, is_independent_set, bitstring_to_vertices
-from run_mis_statistics import random_graph
+from run_mis_statistics import random_graph, h0_energies
 
 
 def run(a, noise, level, seed, iterations=200):
     rng = np.random.default_rng(seed); n = len(a)
     states = [format(i, f'0{n}b') for i in range(1 << n)]
-    base = np.array([objective_C(a, s) for s in states], float)
+    base = h0_energies(a, states)
     target = base.min(); ground = np.isclose(base, target)
     feasible = np.array([is_independent_set(a, bitstring_to_vertices(s)) for s in states])
     amp = np.ones(len(states)) / np.sqrt(len(states))

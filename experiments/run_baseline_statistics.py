@@ -8,7 +8,7 @@ from qgd_mis.qaoa import run_qaoa, run_pfs
 
 def main():
     rows=[]
-    for n in (6, 8, 10):
+    for n in (6, 8, 10, 12):
         for p in (0.2, 0.5, 0.8):
             for seed in range(3):
                 a=random_graph(n,p,seed); started=time.perf_counter()

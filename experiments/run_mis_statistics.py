@@ -6,6 +6,17 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
 from qgd_mis.mis import objective_C, is_independent_set, bitstring_to_vertices, ground_states
 
 
+def h0_energies(adjacency, states):
+    """Diagonal of the historical QGD Hamiltonian H0.
+
+    H0 = C(x) + (n-|E|)/2.  The offset is retained consistently in every
+    dynamical QGD run; C(x) remains the exact combinatorial oracle.
+    """
+    n = len(adjacency)
+    offset = (n - int(np.asarray(adjacency).sum() // 2)) / 2.0
+    return np.array([objective_C(adjacency, s) + offset for s in states], dtype=float)
+
+
 def random_graph(n, p, seed):
     rng = np.random.default_rng(seed)
     a = np.zeros((n, n), dtype=int)
@@ -18,7 +29,7 @@ def random_graph(n, p, seed):
 def qgd_clean(a, gamma=0.02, iterations=200):
     n = len(a)
     states = [format(i, f'0{n}b') for i in range(1 << n)]
-    energies = np.array([objective_C(a, s) for s in states], dtype=float)
+    energies = h0_energies(a, states)
     amp = np.ones(1 << n, dtype=float) / np.sqrt(1 << n)
     for _ in range(iterations):
         amp *= 1 - 2 * gamma * energies
