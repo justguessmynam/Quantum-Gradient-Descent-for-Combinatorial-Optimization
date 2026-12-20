@@ -13,7 +13,7 @@
 \maketitle
 
 \begin{abstract}
-We study quantum gradient descent (QGD) for the maximum independent set (MIS) problem. The study separates a clean Ising encoding from a direct implementation of our QGD experiment. We verify bitstring decoding, diagonal energies, exact ground spaces, and a ten-vertex sparse graph whose twelve maximum independent sets match the reported solutions. We then compare MindQuantum implementations of QAOA, parameter-fixing QAOA with COBYLA, and parameter-fixing QAOA with Adam. Across 108 baseline runs on random graphs with 6--12 vertices, the results expose both the small-instance success regime and the degradation that appears with scale. We additionally quantify Gaussian, uniform, and operator perturbations and provide exact validation scripts for maximum flow and 0--1 knapsack extensions. The resulting code and raw artifacts are designed to make every numerical statement traceable to a saved experiment.
+We study quantum gradient descent (QGD) for the maximum independent set (MIS) problem. The study separates a clean Ising encoding from a direct implementation of our QGD experiment. We verify bitstring decoding, diagonal energies, exact ground spaces, and a ten-vertex sparse graph whose twelve maximum independent sets match the reported solutions. We then compare MindQuantum implementations of QAOA, parameter-fixing QAOA with COBYLA, and parameter-fixing QAOA with Adam. Across 108 baseline runs on random graphs with 6--12 vertices, the results show how solution statistics vary across the tested sizes and settings; they are not interpreted as a scale-only conclusion because the $n=12$ budget is different. We additionally quantify Gaussian, uniform, and operator perturbations and provide exact validation scripts for maximum flow and 0--1 knapsack extensions. The resulting code and raw artifacts are designed to make every numerical statement traceable to a saved experiment.
 \end{abstract}
 
 \section{Introduction}
@@ -38,7 +38,7 @@ so that the ideal state update is
 \begin{equation}
 \ket{\psi_{t+1}}=\ket{\psi_t}+\gamma G\ket{\psi_t}=D\ket{\psi_t}.
 \end{equation}
-The initial work state is $\ket{+}^{\otimes n}$. We define the normalized energy ratio used below as $\mathrm{AR}_t=E_t/E_{\min}$, where $E_{\min}<0$ is the exact ground energy; thus $\mathrm{AR}_t=1$ at the ground energy. Because $D$ is generally non-unitary, the implementation realizes the update through an auxiliary register, controlled operations, measurement, and post-measurement normalization.
+The initial work state is $\ket{+}^{\otimes n}$. We define the normalized energy ratio used below as $\mathrm{AR}_t=E_t/E_{\min}$, where $E_{\min}<0$ is the exact ground energy; thus $\mathrm{AR}_t=1$ at the ground energy. The non-unitary update can be embedded in an auxiliary-register circuit with controlled operations and post-measurement normalization. In the numerical experiments reported here, however, the update is applied directly to a state vector and then normalized; no auxiliary register or measurement is used in the implementation.
 
 Let the auxiliary register contain $M$ computational states and let $d_i$ be the decomposition coefficients. Its initialized state is
 \begin{equation}
@@ -139,7 +139,7 @@ The layer-wise analysis evaluates $p=1,\ldots,11$ for all three baseline variant
 
 
 \subsection{Scale and perturbations}
-Using the unified $H_0$ convention for every dynamical QGD run, the mean optimal probability is $0.999995$ for $n=6$, $0.999982$ for $n=8$, $0.999871$ for $n=10$, and $0.907127$ for $n=12$, averaging three edge densities and three random seeds per size. This is evidence of a scale-dependent regime, not a speedup claim. The perturbation sweep contains 90 runs covering no noise, Gaussian noise, uniform noise, and multiplicative operator perturbations under the same $H_0$ convention.
+Using the unified $H_0$ convention for every dynamical QGD run, the mean optimal probability is $0.999995$ for $n=6$, $0.999982$ for $n=8$, $0.999871$ for $n=10$, and $0.907127$ for $n=12$, averaging three edge densities and three random seeds per size. The $n=12$ baseline records use the saved budget of 300 shots, 20 COBYLA iterations, and 15 PFS iterations, while $n=6,8,10$ use 500 shots, 40, and 25 iterations. These descriptive values should therefore not be read as an isolated scale-effect claim. The perturbation sweep contains 90 runs covering no noise, Gaussian noise, uniform noise, and multiplicative operator perturbations under the same $H_0$ convention.
 
 
 \subsection{Gaussian-noise QGD}
@@ -172,7 +172,16 @@ For the six-node weighted instance used in the QGD experiment, the capacity matr
 \begin{equation}
 W=\begin{bmatrix}0&5&8&0&0&0\\0&0&3&0&6&0\\0&0&0&7&0&0\\0&4&0&0&6&8\\0&0&0&0&0&7\\0&0&0&0&0&0\end{bmatrix}.
 \end{equation}
-The notebook setting uses $\gamma=2$, $\epsilon=10^{-4}$, and $100000$ QGD updates. The two dominant output states are $010111$ and $101000$, each with probability $0.5$, and the final Hamiltonian energy is $12$. Interpreting zero bits as the source side, $010111$ gives $S=\{0,2\}$ and a cut capacity of $12$, which equals the independently computed maximum-flow value. The second state is the opposite source/sink orientation and has directed cut capacity $3$ under this convention. The decoded cut and capacity checks are saved in \path{results/raw/extensions/network_max_flow_qgd.json}.
+The notebook setting uses an adaptive step, with $\gamma_0=2$, $\epsilon=10^{-4}$, and $100000$ QGD updates:
+\begin{equation}
+\begin{aligned}
+G_t&=G_{t-1}+\lVert 2H\ket{\psi_t}\rVert^2, &
+\gamma_t&=\frac{\gamma_0}{\sqrt{G_t}+\epsilon},\\
+\ket{\psi_{t+1}}&=\frac{(I-2\gamma_tH)\ket{\psi_t}}{\lVert(I-2\gamma_tH)\ket{\psi_t}\rVert}.&&
+\end{aligned}
+\end{equation}
+The two dominant output states are $010111$ and $101000$, each with probability $0.5$, and the final Hamiltonian energy is $12$. Interpreting zero bits as the source side, $010111$ gives $S=\{0,2\}$ and a cut capacity of $12$, which equals the independently computed maximum-flow value. The second state is the opposite source/sink orientation and has directed cut capacity $3$ under this convention. The decoded cut and capacity checks are saved in \path{results/raw/extensions/network_max_flow_qgd.json}.
+
 
 \section{0--1 Knapsack}
 Given $n$ items, item $i$ has value $d_i$ and weight $w_i$. A binary variable $x_i=1$ means that the item is selected. For capacity $W$, the 0--1 knapsack problem is
@@ -186,7 +195,7 @@ To obtain an unconstrained Ising objective, the implementation minimizes the neg
 \end{equation}
 For the inequality constraint, one may introduce a nonnegative slack variable $s$ and impose $\sum_iw_ix_i+s=W$; the original implementation instead evaluates the equality penalty for the relevant capacities and selects the lowest feasible energy. Substituting $x_i=(1-Z_i)/2$ gives a diagonal Pauli-Z Hamiltonian. QGD searches its lowest-energy state, after which the bitstring is decoded and checked for weight feasibility and value.
 
-The QGD experiment in the notebook uses ten items with values $(8,4,5,6,9,10,2,45,10,3)$ and weights $(1,1,1,4,2,1,3,5,8,4)$. It uses $\gamma=2$, $\epsilon=10^{-5}$, $10000$ updates per capacity, and sweeps capacities $1$ through $20$. At capacity $20$, the dominant decoded states have weight $20$ and values $84$ or $83$; the final energy is $-131.4638$. These states are feasible, but they do not attain the exact capacity-20 optimum of $91$, so this experiment is reported as a QGD extension result rather than an optimality claim. For reference, the five-item application instance has exact capacity-five solution $11101$, selecting items $0,1,2,4$ with weight $5$ and value $26$.
+The QGD experiment in the notebook uses ten items with values $(8,4,5,6,9,10,2,45,10,3)$ and weights $(1,1,1,4,2,1,3,5,8,4)$. It uses the same adaptive update with $\gamma_0=2$, $\epsilon=10^{-5}$, and $10000$ updates per capacity. The cumulative quantity $G_t$ is intentionally carried from capacity $1$ to capacity $20$, so the result at a given capacity depends on this stated order. At capacity $20$, the dominant decoded states have weight $20$ and values $84$ or $83$; the final energy is $-131.4638$. These states are feasible, but they do not attain the exact capacity-20 optimum of $91$, so this experiment is reported as a QGD extension result rather than an optimality claim. For reference, the five-item application instance has exact capacity-five solution $11101$, selecting items $0,1,2,4$ with weight $5$ and value $26$.
 
 \section{Extensions and Limitations}
 The extension scripts now include both the original QGD runs and classical checks. The network experiment reaches a decoded cut capacity of $12$, matching the maximum-flow value for its six-node instance. The knapsack sweep returns feasible decoded states, while its capacity-20 value ($84$) is below the exact optimum ($91$); this exposes the limitation of using the notebook's fixed QGD schedule for this extension. The five-item capacity-five oracle remains an exact value-$26$ check. The current study is limited by small sizes, three random seeds, fixed QGD hyperparameters, and a preliminary perturbation model. The baseline optimizer budgets are deliberately modest and should not be read as a complete hyperparameter search. Figure~\ref{fig:extensionqgd} summarizes the extension outputs.
